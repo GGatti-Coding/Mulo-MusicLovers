@@ -1,0 +1,51 @@
+// Profile screen. Shows who is signed in and lets them sign out.
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+
+import { Colors, FontSize, Radius, Spacing } from '@/constants/theme';
+import { useAuth } from '@/context/auth-context';
+
+export default function ProfileScreen() {
+  const { user, signOut } = useAuth();
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.title}>Profile</Text>
+      <Text style={styles.email}>{user?.email}</Text>
+
+      <Pressable style={styles.button} onPress={signOut}>
+        <Text style={styles.buttonText}>Sign out</Text>
+      </Pressable>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: Colors.background,
+    paddingTop: Spacing.xl * 2,
+    paddingHorizontal: Spacing.md,
+  },
+  title: {
+    color: Colors.text,
+    fontSize: FontSize.title,
+    fontWeight: 'bold',
+    marginBottom: Spacing.sm,
+  },
+  email: {
+    color: Colors.textMuted,
+    fontSize: FontSize.body,
+    marginBottom: Spacing.lg,
+  },
+  button: {
+    backgroundColor: Colors.primary,
+    borderRadius: Radius.round,
+    padding: Spacing.md,
+    alignItems: 'center',
+  },
+  buttonText: {
+    color: Colors.onPrimary,
+    fontSize: FontSize.body,
+    fontWeight: 'bold',
+  },
+});
