@@ -8,6 +8,8 @@ type PlayerContextType = {
   queue: Song[];
   isPlaying: boolean;
   playSong: (song: Song, newQueue?: Song[]) => void;
+  playNext: () => void;
+  playPrevious: () => void;
   setIsPlaying: (playing: boolean) => void;
 };
 
@@ -26,9 +28,52 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     setIsPlaying(true);
   }
 
+  // Where the current song sits in the queue (-1 if it isn't in there)
+  function getCurrentIndex() {
+    if (!currentSong) {
+      return -1;
+    }
+    return queue.findIndex((song) => song.id === currentSong.id);
+  }
+
+  function playNext() {
+    const index = getCurrentIndex();
+    if (index === -1) {
+      return;
+    }
+    const nextSong = queue[index + 1];
+    if (nextSong) {
+      setCurrentSong(nextSong);
+      setIsPlaying(true);
+    } else {
+      // End of the queue, so stop
+      setIsPlaying(false);
+    }
+  }
+
+  function playPrevious() {
+    const index = getCurrentIndex();
+    if (index === -1) {
+      return;
+    }
+    const previousSong = queue[index - 1];
+    if (previousSong) {
+      setCurrentSong(previousSong);
+      setIsPlaying(true);
+    }
+  }
+
   return (
     <PlayerContext.Provider
-      value={{ currentSong, queue, isPlaying, playSong, setIsPlaying }}
+      value={{
+        currentSong,
+        queue,
+        isPlaying,
+        playSong,
+        playNext,
+        playPrevious,
+        setIsPlaying,
+      }}
     >
       {children}
     </PlayerContext.Provider>
