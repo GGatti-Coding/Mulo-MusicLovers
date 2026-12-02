@@ -11,6 +11,7 @@ import {
   View,
 } from 'react-native';
 
+import PageHeader from '@/components/page-header';
 import { Colors, FontSize, Radius, Spacing } from '@/constants/theme';
 import { usePlayer } from '@/context/player-context';
 import { searchSongs } from '@/services/youtube';
@@ -40,6 +41,8 @@ export default function SearchScreen() {
 
   return (
     <View style={styles.container}>
+      <PageHeader title="Search" />
+
       <TextInput
         style={styles.input}
         placeholder="Search for songs"
