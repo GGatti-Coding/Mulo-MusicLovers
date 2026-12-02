@@ -1,6 +1,7 @@
 import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 
+import PlayerHost from '@/components/youtube-player';
 import { Colors } from '@/constants/theme';
 import { AuthProvider, useAuth } from '@/context/auth-context';
 import { PlayerProvider } from '@/context/player-context';
@@ -46,7 +47,7 @@ function RootNavigator() {
   );
 }
 
-// Root layout. The shared state and the YouTube player will be added here (ADR 2).
+// Root layout. The one YouTube player lives here so it is never rebuilt (ADR 2).
 export default function RootLayout() {
   return (
     <ThemeProvider value={MuloTheme}>
@@ -54,7 +55,7 @@ export default function RootLayout() {
         <PlayerProvider>
           <StatusBar style="light" />
           <RootNavigator />
-          {/* The YouTube player goes here later (Ahmed), so it never unmounts */}
+          <PlayerHost />
         </PlayerProvider>
       </AuthProvider>
     </ThemeProvider>
