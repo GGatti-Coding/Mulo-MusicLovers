@@ -1,12 +1,23 @@
 // Search screen. Basic version to test the YouTube service. Styled properly later.
 import { useState } from 'react';
-import { ActivityIndicator, FlatList, Image, StyleSheet, Text, TextInput, View } from 'react-native';
+import {
+  ActivityIndicator,
+  FlatList,
+  Image,
+  Pressable,
+  StyleSheet,
+  Text,
+  TextInput,
+  View,
+} from 'react-native';
 
 import { Colors, FontSize, Radius, Spacing } from '@/constants/theme';
+import { usePlayer } from '@/context/player-context';
 import { searchSongs } from '@/services/youtube';
 import { Song } from '@/types';
 
 export default function SearchScreen() {
+  const { playSong } = usePlayer();
   const [query, setQuery] = useState('');
   const [songs, setSongs] = useState<Song[]>([]);
   const [isLoading, setIsLoading] = useState(false);
@@ -46,7 +57,7 @@ export default function SearchScreen() {
         data={songs}
         keyExtractor={(song) => song.id}
         renderItem={({ item }) => (
-          <View style={styles.row}>
+          <Pressable style={styles.row} onPress={() => playSong(item, songs)}>
             <Image source={{ uri: item.thumbnailUrl }} style={styles.thumbnail} />
             <View style={styles.rowText}>
               <Text style={styles.songTitle} numberOfLines={2}>
@@ -56,7 +67,7 @@ export default function SearchScreen() {
                 {item.channel}
               </Text>
             </View>
-          </View>
+          </Pressable>
         )}
       />
     </View>
