@@ -7,9 +7,14 @@ import { Colors, FontSize, Spacing } from '@/constants/theme';
 import { usePlayer } from '@/context/player-context';
 import { Song } from '@/types';
 
+// The player state numbers YouTube sends
+const STATE_ENDED = 0;
+const STATE_PLAYING = 1;
+const STATE_PAUSED = 2;
+
 // Inner part: only exists once a song has been picked, so the player always has a video
 function Player({ song }: { song: Song }) {
-  const { isPlaying, setIsPlaying } = usePlayer();
+  const { isPlaying, setIsPlaying, playNext } = usePlayer();
   const { width } = useWindowDimensions();
 
   // The player is created once, with the first song
@@ -28,10 +33,25 @@ function Player({ song }: { song: Song }) {
     }
   }, [song.id, player]);
 
-  // Temporary logging so we can see what the player reports
-  useYouTubeEvent(player, 'ready', () => console.log('PLAYER ready'));
-  useYouTubeEvent(player, 'stateChange', (state) => console.log('PLAYER state:', state));
-  useYouTubeEvent(player, 'autoplayBlocked', () => console.log('PLAYER autoplay blocked'));
+  // Keep the button in sync with the video, and move on when a song ends
+  useYouTubeEvent(
+    player,
+    'stateChange',
+    (state) => {
+      console.log('PLAYER state:', state);
+      if (state === STATE_PLAYING) {
+        setIsPlaying(true);
+      } else if (state === STATE_PAUSED) {
+        setIsPlaying(false);
+      } else if (state === STATE_ENDED) {
+        playNext();
+      }
+    },
+    [playNext, setIsPlaying]
+  );
+
+  // If Android blocks autoplay, the button should say Play
+  useYouTubeEvent(player, 'autoplayBlocked', () => setIsPlaying(false), [setIsPlaying]);
   useYouTubeEvent(player, 'error', (error) => console.log('PLAYER error:', error));
 
   // Full width, 16:9, and at least 200 px tall (ADR 2)
