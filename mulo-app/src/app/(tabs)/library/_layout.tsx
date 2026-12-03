@@ -1,3 +1,4 @@
+// Stack for the Library tab: the playlist list, one playlist's songs, and New Playlist.
 import { Stack } from 'expo-router';
 
 import { Colors } from '@/constants/theme';
