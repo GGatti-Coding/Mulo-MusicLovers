@@ -21,6 +21,12 @@ export const supabase = createClient(supabaseUrl, supabaseAnonKey, {
   },
 });
 
+// The id of the signed-in user, or null when nobody is signed in
+export async function getUserId() {
+  const { data } = await supabase.auth.getSession();
+  return data.session?.user.id ?? null;
+}
+
 // Only refresh the login while the app is open on screen
 AppState.addEventListener('change', (state) => {
   if (state === 'active') {
