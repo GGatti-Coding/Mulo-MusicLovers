@@ -3,16 +3,23 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Colors, FontSize, Radius, Spacing } from '@/constants/theme';
 import { useAuth } from '@/context/auth-context';
+import { usePlayer } from '@/context/player-context';
 
 export default function ProfileScreen() {
   const { user, signOut } = useAuth();
+  const { stopPlayer } = usePlayer();
+
+  function handleSignOut() {
+    stopPlayer();
+    signOut();
+  }
 
   return (
     <View style={styles.container}>
       <Text style={styles.title}>Profile</Text>
       <Text style={styles.email}>{user?.email}</Text>
 
-      <Pressable style={styles.button} onPress={signOut}>
+      <Pressable style={styles.button} onPress={handleSignOut}>
         <Text style={styles.buttonText}>Sign out</Text>
       </Pressable>
     </View>
@@ -23,7 +30,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: Colors.background,
-    paddingTop: Spacing.xl * 2,
+    paddingTop: Spacing.md,
     paddingHorizontal: Spacing.md,
   },
   title: {

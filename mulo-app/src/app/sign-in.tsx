@@ -1,4 +1,4 @@
-// Sign-in and sign-up screen. Basic version so we can test Supabase. Jon styles it later.
+// Sign-in and sign-up screen. A new account needs a username, which is shown on Community posts.
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
@@ -15,6 +15,11 @@ export default function SignInScreen() {
   const [isBusy, setIsBusy] = useState(false);
 
   async function handleSubmit() {
+    if (isSignUp && username.trim() === '') {
+      setError('Please choose a username');
+      return;
+    }
+
     setError('');
     setIsBusy(true);
 
@@ -26,6 +31,14 @@ export default function SignInScreen() {
       setError(message);
     }
     setIsBusy(false);
+  }
+
+  // The text on the main button
+  let buttonLabel = 'Sign in';
+  if (isBusy) {
+    buttonLabel = 'Please wait...';
+  } else if (isSignUp) {
+    buttonLabel = 'Sign up';
   }
 
   return (
@@ -65,9 +78,7 @@ export default function SignInScreen() {
       {error !== '' && <Text style={styles.error}>{error}</Text>}
 
       <Pressable style={styles.button} onPress={handleSubmit} disabled={isBusy}>
-        <Text style={styles.buttonText}>
-          {isBusy ? 'Please wait...' : isSignUp ? 'Sign up' : 'Sign in'}
-        </Text>
+        <Text style={styles.buttonText}>{buttonLabel}</Text>
       </Pressable>
 
       <Pressable onPress={() => setIsSignUp(!isSignUp)}>
