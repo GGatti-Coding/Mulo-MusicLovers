@@ -1,7 +1,10 @@
 import { DarkTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { StyleSheet, View } from 'react-native';
 
+import OfflineBanner from '@/components/offline-banner';
 import PlayerHost from '@/components/youtube-player';
+import { STATUS_BAR_HEIGHT } from '@/constants/layout';
 import { Colors } from '@/constants/theme';
 import { AuthProvider, useAuth } from '@/context/auth-context';
 import { PlayerProvider } from '@/context/player-context';
@@ -36,7 +39,7 @@ function RootNavigator() {
       }}>
       <Stack.Protected guard={!!user}>
         <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="now-playing" />
+        <Stack.Screen name="now-playing" options={{ animation: 'slide_from_bottom' }} />
         <Stack.Screen name="profile" />
         <Stack.Screen name="share-song" />
       </Stack.Protected>
@@ -48,16 +51,33 @@ function RootNavigator() {
 }
 
 // Root layout. The one YouTube player lives here so it is never rebuilt (ADR 2).
+// Everything sits below the status bar. The player is pinned above the screens.
 export default function RootLayout() {
   return (
     <ThemeProvider value={MuloTheme}>
       <AuthProvider>
         <PlayerProvider>
           <StatusBar style="light" />
-          <RootNavigator />
-          <PlayerHost />
+          <View style={styles.root}>
+            <PlayerHost />
+            <OfflineBanner />
+            <View style={styles.content}>
+              <RootNavigator />
+            </View>
+          </View>
         </PlayerProvider>
       </AuthProvider>
     </ThemeProvider>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+    paddingTop: STATUS_BAR_HEIGHT,
+    backgroundColor: Colors.background,
+  },
+  content: {
+    flex: 1,
+  },
+});
