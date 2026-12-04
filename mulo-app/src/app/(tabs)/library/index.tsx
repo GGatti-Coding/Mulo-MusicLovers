@@ -1,4 +1,3 @@
-// Owner: Simon Waites (Library screen)
 // Library screen: your playlists, liked songs and the songs you have shared.
 import { Feather } from '@expo/vector-icons';
 import { useFocusEffect, useRouter } from 'expo-router';

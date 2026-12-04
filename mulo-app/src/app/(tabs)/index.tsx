@@ -1,4 +1,3 @@
-// Owner: Guilherme Gatti (Home screen)
 // Home screen: a greeting, your playlists and what is trending now.
 import { useFocusEffect, useRouter } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
