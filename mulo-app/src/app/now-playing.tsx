@@ -1,4 +1,3 @@
-// Owner: Ahmed Yassine Messaoudi (Now Playing screen and player)
 // Now Playing screen: the full controls. The video itself lives in the root layout (ADR 2),
 // so this screen leaves an empty space for it under the header.
 import { Feather, Ionicons } from '@expo/vector-icons';
