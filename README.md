@@ -76,3 +76,8 @@ supabase/
 - The Now Playing volume slider resets to full when you reopen the screen.
 - Comments on Community posts and a queue screen were planned but not built.
 - Trending is YouTube's most popular music list, not hand-picked.
+
+## AI Assistance
+
+Parts of this project were developed with help from Claude (Anthropic), model: Claude Sonnet 5.5, used between Nov-Dec 2026. Claude helped with the youtube APIs, libraries, and the custom player. 
+All AI-generated code was reviewed and modified by the team. 
