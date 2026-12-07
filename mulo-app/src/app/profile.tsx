@@ -1,5 +1,5 @@
 // Profile screen. Shows who is signed in and lets them sign out.
-import { Button, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Colors, FontSize, Radius, Spacing } from '@/constants/theme';
 import { useAuth } from '@/context/auth-context';
