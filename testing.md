@@ -10,7 +10,7 @@ Use this account to sign in without creating a new one.
 |----------|---------------------|
 | Username | `test1`             |
 | Email    | `test1@example.com` |
-| Password | `tester1`           |
+| Password | `Tester1`           |
 
 This account exists only for testing. Do not use it for real data, and do not reuse this password anywhere else.
 
